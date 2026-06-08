@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Max Investments</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #e85d26;
+    --orange-light: #ff7940;
+    --dark: #111111;
+    --text: #333;
+    --gray: #666;
+    --light: #f9f6f1;
+    --white: #ffffff;
+    --gold: #c9a84c;
+  }
+
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%; background: var(--white);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon {
+    width: 42px; height: 42px; background: var(--orange);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); line-height: 1.1; }
+  .logo-text span { display: block; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-btns { display: flex; gap: 12px; }
+  .btn { padding: 10px 22px; border-radius: 4px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; font-family: 'DM Sans', sans-serif; }
+  .btn-outline { background: transparent; border: 2px solid var(--orange); color: var(--orange); }
+  .btn-outline:hover { background: var(--orange); color: var(--white); }
+  .btn-fill { background: var(--orange); color: var(--white); }
+  .btn-fill:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .hero {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 70px 5% 60px; background: linear-gradient(135deg, #fff8f5 0%, #fff3ec 60%, #fde8d8 100%);
+    min-height: 90vh; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -80px; top: -80px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,93,38,0.08) 0%, transparent 70%);
+  }
+  .hero-content { flex: 1; max-width: 55%; z-index: 1; }
+  .hero-badge {
+    display: inline-block; background: var(--orange); color: var(--white);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 2px; margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: var(--dark); line-height: 1.1; margin-bottom: 20px; font-weight: 800;
+  }
+  .hero p { font-size: 1rem; color: var(--gray); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-img { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
+  .hero-img img { max-width: 100%; height: auto; max-height: 480px; object-fit: contain; border-radius: 8px; }
+  .hero-img-placeholder {
+    width: 320px; height: 400px;
+    background: linear-gradient(160deg, #e85d26 0%, #c94a18 100%);
+    border-radius: 16px; display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 5rem; box-shadow: 0 30px 80px rgba(232,93,38,0.25);
+  }
+  .ticker-bar {
+    background: var(--dark); color: rgba(255,255,255,0.85);
+    padding: 10px 5%; display: flex; gap: 40px; overflow: hidden; font-size: 0.82rem;
+  }
+  .ticker-item { display: flex; gap: 8px; white-space: nowrap; }
+  .ticker-item .up { color: #4ade80; }
+  .ticker-item .dn { color: #f87171; }
+  .notification-toast {
+    position: fixed; bottom: 24px; left: 24px; z-index: 200;
+    background: var(--white); border-left: 4px solid var(--orange);
+    padding: 14px 20px; border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14); font-size: 0.84rem;
+    animation: slideIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+    max-width: 280px;
+  }
+  .notification-toast strong { color: var(--orange); display: block; margin-bottom: 2px; }
+  @keyframes slideIn { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; pointer-events: none; } }
+
+  /* STATS */
+  .stats-section { background: var(--white); padding: 60px 5%; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 800px; margin: 0 auto 36px; }
+  .stat-card { text-align: center; padding: 28px 20px; border: 1px solid rgba(232,93,38,0.15); border-radius: 8px; }
+  .stat-card .num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 800; color: var(--orange); }
+  .stat-card .label { font-size: 0.82rem; color: var(--gray); margin-top: 4px; font-weight: 500; }
+  .stats-cta { text-align: center; }
+
+  /* STEPS */
+  .steps-section { background: #fdf4e9; padding: 80px 5%; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); text-align: center; color: var(--dark); margin-bottom: 12px; font-weight: 800; }
+  .section-sub { text-align: center; color: var(--gray); font-size: 0.95rem; margin-bottom: 50px; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .step-card {
+    background: var(--white); border-radius: 10px; padding: 36px 24px;
+    text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--orange); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .step-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(232,93,38,0.15); }
+  .step-icon { font-size: 2.5rem; margin-bottom: 18px; }
+  .step-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); margin-bottom: 12px; }
+  .step-card p { font-size: 0.87rem; color: var(--gray); line-height: 1.6; }
+
+  /* PLANS */
+  .plans-section { padding: 80px 5%; background: var(--white); }
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 50px; }
+  .plan-card {
+    border: 2px solid #eee; border-radius: 12px; padding: 36px 28px;
+    text-align: center; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .plan-card:hover { border-color: var(--orange); box-shadow: 0 16px 50px rgba(232,93,38,0.12); transform: translateY(-4px); }
+  .plan-card.featured { border-color: var(--orange); background: linear-gradient(160deg, #fff8f5, #fff); }
+  .plan-card.featured::before {
+    content: 'POPULAR'; position: absolute; top: 16px; right: -28px;
+    background: var(--orange); color: white; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 1.5px; padding: 4px 36px; transform: rotate(45deg);
+  }
+  .plan-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .plan-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--dark); margin-bottom: 16px; }
+  .plan-rate { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 800; color: var(--orange); line-height: 1; }
+  .plan-rate span { font-size: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--gray); }
+  .plan-divider { height: 1px; background: #eee; margin: 24px 0; }
+  .plan-features { list-style: none; text-align: left; margin-bottom: 28px; }
+  .plan-features li { font-size: 0.88rem; color: var(--text); padding: 6px 0; display: flex; align-items: center; gap: 8px; }
+  .plan-features li::before { content: '✓'; color: var(--orange); font-weight: 700; }
+  .plan-btn { display: block; background: var(--orange); color: white; text-decoration: none; padding: 13px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; transition: background 0.2s; cursor: pointer; border: none; width: 100%; font-family: 'DM Sans', sans-serif; }
+  .plan-btn:hover { background: var(--orange-light); }
+
+  /* WHY */
+  .why-section {
+    padding: 80px 5%; background: var(--dark);
+    display: flex; gap: 60px; align-items: center; flex-wrap: wrap;
+  }
+  .why-content { flex: 1; min-width: 280px; }
+  .why-content h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--white); margin-bottom: 10px; font-weight: 800; }
+  .why-content .sub { color: var(--orange); font-size: 0.9rem; font-weight: 600; margin-bottom: 22px; }
+  .why-content p { color: rgba(255,255,255,0.7); line-height: 1.75; font-size: 0.95rem; margin-bottom: 14px; }
+  .why-video {
+    flex: 1; min-width: 280px; border-radius: 12px; overflow: hidden;
+    background: #222; aspect-ratio: 16/9; display: flex; align-items: center;
+    justify-content: center; color: rgba(255,255,255,0.4); font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .play-btn { font-size: 3rem; cursor: pointer; transition: transform 0.2s; }
+  .play-btn:hover { transform: scale(1.1); }
+
+  /* BUY BITCOIN */
+  .bitcoin-section { padding: 80px 5%; background: var(--light); }
+  .exchanges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px; }
+  .exchange-card {
+    background: var(--white); border-radius: 10px; padding: 24px 20px;
+    text-align: center; box-shadow: 0 2px 16px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .exchange-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+  .exchange-logo { font-size: 2rem; margin-bottom: 12px; }
+  .exchange-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--orange); letter-spacing: 1px; margin-bottom: 8px; }
+  .exchange-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+  /* SERVICES */
+  .services-section { padding: 80px 5%; background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
+  .service-card {
+    border-radius: 12px; overflow: hidden; position: relative;
+    height: 220px; display: flex; align-items: flex-end;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .service-card:hover { transform: scale(1.02); }
+  .service-bg { position: absolute; inset: 0; z-index: 0; }
+  .svc-investments { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+  .svc-account { background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%); }
+  .svc-portfolio { background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%); }
+  .svc-hedge { background: linear-gradient(135deg, #373b44 0%, #4286f4 100%); }
+  .svc-crypto { background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%); }
+  .svc-forex { background: linear-gradient(135deg, #1d4350 0%, #a43931 100%); }
+  .svc-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 3.5rem; opacity: 0.3; z-index: 1; }
+  .service-label {
+    position: relative; z-index: 2; background: rgba(255,255,255,0.96);
+    padding: 14px 20px; width: 100%; border-top: 3px solid var(--orange);
+  }
+  .service-label h3 { font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+  .service-label p { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 80px 5%; background: var(--light); }
+  .testimonial-wrapper { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; margin-top: 40px; }
+  .testimonial-info { flex: 1; min-width: 200px; }
+  .testimonial-info p { color: var(--gray); font-size: 0.95rem; }
+  .testimonial-info strong { display: block; color: var(--orange); font-size: 1.3rem; margin: 8px 0 4px; font-family: 'Playfair Display', serif; }
+  .testimonial-card {
+    flex: 2; min-width: 280px; background: var(--white); border-radius: 12px;
+    padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-left: 4px solid var(--orange); position: relative;
+  }
+  .quote-icon { font-size: 4rem; color: rgba(232,93,38,0.1); position: absolute; top: 12px; right: 20px; line-height: 1; font-family: Georgia, serif; }
+  .testimonial-card p { font-style: italic; color: var(--text); line-height: 1.7; font-size: 0.95rem; margin-bottom: 20px; }
+  .reviewer { display: flex; align-items: center; gap: 14px; }
+  .reviewer-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+  .reviewer-name { font-weight: 700; color: var(--dark); }
+  .reviewer-role { font-size: 0.8rem; color: var(--orange); font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: #0d0d0d; color: rgba(255,255,255,0.7); padding: 60px 5% 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-top: 14px; }
+  .footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; letter-spacing: 0.5px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--orange); }
+  .contact-info { font-size: 0.83rem; line-height: 1.8; }
+  .contact-info span { display: block; margin-bottom: 6px; }
+  .contact-info a { color: var(--orange); text-decoration: none; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo-icon { width: 32px; height: 32px; background: var(--orange); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .footer-logo-text { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1rem; }
+
+  /* LIVE STATS */
+  .live-section { padding: 60px 5%; background: var(--white); }
+  .live-tabs { display: flex; gap: 0; margin-bottom: 20px; border-radius: 6px; overflow: hidden; border: 1px solid #eee; width: fit-content; }
+  .live-tab { padding: 10px 24px; font-size: 0.82rem; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; }
+  .live-tab.deposit { background: #1e3a5f; color: white; }
+  .live-tab.withdraw { background: #28a745; color: white; }
+  .live-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .live-table th { background: #f5f5f5; padding: 10px 16px; text-align: left; font-weight: 600; color: var(--gray); }
+  .live-table td { padding: 10px 16px; border-bottom: 1px solid #f0f0f0; }
+  .live-table tr:hover td { background: #fdf4e9; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding: 50px 5% 40px; min-height: auto; }
+    .hero-content { max-width: 100%; }
+    .hero-img-placeholder { width: 240px; height: 300px; margin-top: 30px; }
+    .stats-grid { grid-template-columns: 1fr; max-width: 300px; }
+    .why-section { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .ticker-bar { gap: 20px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION TOAST -->
+<div class="notification-toast" id="toast">
+  <strong>🌍 Investor from Sweden</strong>
+  just invested $2,500
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text">ZENITH MAX<span>Investments</span></div>
+  </a>
+ <ul class="nav-links">
+  <li><a href="index.html" class="active">Home</a></li>
+  <li><a href="about.html">About Us</a></li>
+  <li><a href="faq.html">FAQ</a></li>
+  <li><a href="contact.html">Contact Us</a></li>
+</ul>
+  <div class="nav-btns">
+    <a href="#" class="btn btn-outline">Register</a>
+    <a href="#" class="btn btn-fill">Login</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-item">USDC $0.9997 <span class="up">▲ 0.01%</span></div>
+  <div class="ticker-item">Solana $82.26 <span class="up">▲ 1.64%</span></div>
+  <div class="ticker-item">Pepe $0.000003 <span class="up">▲ 1.44%</span></div>
+  <div class="ticker-item">Bitcoin $73,872 <span class="up">▲ 0.66%</span></div>
+  <div class="ticker-item">Litecoin $51.68 <span class="up">▲ 1.89%</span></div>
+  <div class="ticker-item">Ethereum $3,241 <span class="dn">▼ 0.32%</span></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Secured Paying Platform</div>
+    <h1>Build A More Secured Financial Future</h1>
+    <p>We provide the most secure crypto trading and investment solutions worldwide. As a global investment firm, we embrace diverse perspectives and innovative strategies to help our clients navigate the complexities of capital markets.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-fill">Create Account</a>
+      <a href="#" class="btn btn-outline">Login To Account</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-placeholder">💼</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num">520M+</div><div class="label">Assets Under Management</div></div>
+    <div class="stat-card"><div class="num">4,707+</div><div class="label">Active Investors</div></div>
+    <div class="stat-card"><div class="num">197K+</div><div class="label">Successful Payouts</div></div>
+  </div>
+  <div class="stats-cta"><a href="#" class="btn btn-fill">Join Us Today</a></div>
+</section>
+
+<!-- THREE EASY STEPS -->
+<section class="steps-section">
+  <h2 class="section-title">Three Easy Steps</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-icon">👤</div>
+      <h3>Create An Account</h3>
+      <p>Simply click on the register button to create a free account for yourself. It's quick and easy.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">💳</div>
+      <h3>Make Deposit</h3>
+      <p>Pick a plan of your choice from our investment plans. Make a deposit to your personal wallet.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">💰</div>
+      <h3>Withdraw Funds</h3>
+      <p>Watch your daily earnings live. Be ready to place a withdrawal as soon as your investment is completed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT PLANS -->
+<section class="plans-section">
+  <h2 class="section-title">Available Investment Solutions</h2>
+  <p class="section-sub">With over 8 Years of experience in the crypto investment and trading field</p>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-icon">📊</div>
+      <h3>Package 1</h3>
+      <div class="plan-rate">5%<span> After 20 Hours</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Minimum: $30</li>
+        <li>Maximum: $4,999</li>
+        <li>Duration: 20 Hours</li>
+        <li>Referral: 10%</li>
+      </ul>
+      <button class="plan-btn">INVEST NOW</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-icon">📈</div>
+      <h3>Package 2</h3>
+      <div class="plan-rate">30%<span> After 2 Days</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Minimum: $5,000</li>
+        <li>Maximum: $9,999</li>
+        <li>Duration: 2 Days</li>
+        <li>Referral: 10%</li>
+      </ul>
+      <button class="plan-btn">INVEST NOW</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-icon">🚀</div>
+      <h3>Package 3</h3>
+      <div class="plan-rate">60%<span> After 4 Days</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Minimum: $10,000</li>
+        <li>Maximum: Unlimited</li>
+        <li>Duration: 4 Days</li>
+        <li>Referral: 10%</li>
+      </ul>
+      <button class="plan-btn">INVEST NOW</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="why-content">
+    <h2>Why Choose Us</h2>
+    <div class="sub">Your Ultimate Partner for Lasting Trading Success!</div>
+    <p>We provide an unmatched range of traditional, alternative, and ESG investment strategies designed to help you achieve your financial goals with confidence. Committed to continuous innovation, we evolve our platforms to enhance service and deliver superior results for every client.</p>
+    <p>Our tailored solutions are crafted to meet your unique needs while ensuring the security and protection of your assets.</p>
+    <a href="#" class="btn btn-fill" style="margin-top:10px; display:inline-block;">JOIN US NOW</a>
+  </div>
+  <div class="why-video">
+    <div style="text-align:center;">
+      <div class="play-btn">▶️</div>
+      <p style="margin-top:12px; font-size:0.85rem;">How does a blockchain work?</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUY BITCOIN -->
+<section class="bitcoin-section">
+  <h2 class="section-title">How And Where To Buy Bitcoin?</h2>
+  <p class="section-sub">Use trusted platforms to purchase your crypto assets securely</p>
+  <div class="exchanges-grid">
+    <div class="exchange-card">
+      <div class="exchange-logo">💼</div>
+      <h4>WWW.TRUSTWALLET.COM</h4>
+      <p>You can buy bitcoin with trustwallet.com by clicking on the link above.</p>
+    </div>
+    <div class="exchange-card">
+      <div class="exchange-logo">🔗</div>
+      <h4>WWW.BLOCKCHAIN.INFO</h4>
+      <p>You can buy bitcoin with blockchain.info by clicking on the link above.</p>
+    </div>
+    <div class="exchange-card">
+      <div class="exchange-logo">💱</div>
+      <h4>WWW.PAXFUL.COM</h4>
+      <p>You can buy bitcoin with paxful.com by clicking on the link above.</p>
+    </div>
+    <div class="exchange-card">
+      <div class="exchange-logo">🪙</div>
+      <h4>WWW.COINBASE.COM</h4>
+      <p>You can buy bitcoin with coinbase.com by clicking on the link above.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="services-section">
+  <h2 class="section-title">What We Offer</h2>
+  <p class="section-sub">Experts in Investment and Trading Account Management</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-bg svc-investments"></div>
+      <div class="svc-icon">📊</div>
+      <div class="service-label"><h3>Investments</h3><p>Providing deepest and widest liquidity pools in the crypto market</p></div>
+    </div>
+    <div class="service-card">
+      <div class="service-bg svc-account"></div>
+      <div class="svc-icon">👔</div>
+      <div class="service-label"><h3>Account Management</h3></div>
+    </div>
+    <div class="service-card">
+      <div class="service-bg svc-portfolio"></div>
+      <div class="svc-icon">💼</div>
+      <div class="service-label"><h3>Portfolio Management</h3></div>
+    </div>
+    <div class="service-card">
+      <div class="service-bg svc-hedge"></div>
+      <div class="svc-icon">🛡️</div>
+      <div class="service-label"><h3>Hedge Funds</h3></div>
+    </div>
+    <div class="service-card">
+      <div class="service-bg svc-crypto"></div>
+      <div class="svc-icon">₿</div>
+      <div class="service-label"><h3>Crypto</h3></div>
+    </div>
+    <div class="service-card">
+      <div class="service-bg svc-forex"></div>
+      <div class="svc-icon">💹</div>
+      <div class="service-label"><h3>Crypto / Forex Trading</h3><p>Offering extensive and highly liquid trading pools in the crypto market</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <h2 class="section-title">What Our Clients Say's</h2>
+  <div class="testimonial-wrapper">
+    <div class="testimonial-info">
+      <p>Trusted by more than</p>
+      <strong>3,000</strong>
+      <p>customers worldwide</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <p>Reliable and efficient! The investment solutions provided have significantly boosted my portfolio. Highly recommended for both beginners and experts.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">C</div>
+        <div>
+          <div class="reviewer-name">Christine</div>
+          <div class="reviewer-role">Investor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE STATS -->
+<section class="live-section">
+  <h2 class="section-title">Our Live Statistics</h2>
+  <div class="live-tabs" style="margin-top:28px;">
+    <div class="live-tab deposit">📥 LATEST DEPOSIT</div>
+    <div class="live-tab withdraw">📤 LATEST WITHDRAWALS</div>
+  </div>
+  <table class="live-table">
+    <thead><tr><th>User</th><th>Amount</th><th>Country</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>J***n</td><td>$2,500</td><td>🇸🇪 Sweden</td><td>2 min ago</td></tr>
+      <tr><td>M***a</td><td>$10,000</td><td>🇮🇹 Italy</td><td>5 min ago</td></tr>
+      <tr><td>R***l</td><td>$5,000</td><td>🇺🇸 USA</td><td>11 min ago</td></tr>
+      <tr><td>K***s</td><td>$500</td><td>🇬🇧 UK</td><td>18 min ago</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon"></div>
+        <div class="footer-logo-text">ZENITH MAX INVESTMENTS</div>
+      </div>
+      <p>A global conglomerate comprising subsidiaries dedicated to making a meaningful impact through the services we provide. Our commitment lies in delivering excellence, quality, and prompt services to ensure customer satisfaction.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Our Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Latest Post</h4>
+      <div class="contact-info">
+        <span>📍 Edificio Ricardo, 9 Puerta 961, El Puerto de Santa Maria, Nav 63295.</span>
+        <span>✉️ <a href="mailto:support@zenithmax-az.com">support@zenithmax-az.com</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Copyright © 2025 Zenithmax-Az. All rights reserved.</span>
+    <span style="color:var(--orange);">ZENITH MAX INVESTMENTS</span>
+  </div>
+</footer>
+
+<script>
+  // Rotate toast notifications
+  const toasts = [
+    { country: '🇸🇪 Sweden', action: 'invested', amount: '$2,500' },
+    { country: '🇮🇹 Italy', action: 'Withdrew', amount: '$2,500' },
+    { country: '🇺🇸 USA', action: 'invested', amount: '$10,000' },
+    { country: '🇬🇧 UK', action: 'invested', amount: '$500' },
+    { country: '🇩🇪 Germany', action: 'Withdrew', amount: '$5,000' },
+  ];
+  let toastIdx = 0;
+  function showToast() {
+    const t = toasts[toastIdx % toasts.length];
+    const el = document.getElementById('toast');
+    el.innerHTML = `<strong>${t.country} Investor</strong>just ${t.action} ${t.amount}`;
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = 'slideIn 0.5s ease';
+    el.style.opacity = '1';
+    toastIdx++;
+    setTimeout(() => { el.style.opacity = '0'; }, 4500);
+  }
+  setTimeout(() => { showToast(); setInterval(showToast, 6000); }, 1000);
+
+  // Live tabs
+  document.querySelectorAll('.live-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.live-tab').forEach(t => t.style.opacity = '0.5');
+      tab.style.opacity = '1';
+    });
+  });
+</script>
+</body>
+</html>

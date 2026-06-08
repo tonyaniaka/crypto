@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Zenith Max Investments</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #e85d26; --orange-light: #ff7940; --dark: #111111;
+    --text: #333; --gray: #666; --light: #f9f6f1; --white: #ffffff; --primary: #1a3c5e;
+  }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* NAV — same as index */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%; background: var(--white);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon { width: 42px; height: 42px; background: var(--orange); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); line-height: 1.1; }
+  .logo-text span { display: block; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+  .nav-btns { display: flex; gap: 12px; }
+  .btn { padding: 10px 22px; border-radius: 4px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; font-family: 'DM Sans', sans-serif; display: inline-block; }
+  .btn-outline { background: transparent; border: 2px solid var(--orange); color: var(--orange); }
+  .btn-outline:hover { background: var(--orange); color: var(--white); }
+  .btn-fill { background: var(--orange); color: var(--white); }
+  .btn-fill:hover { background: var(--orange-light); }
+
+  /* PAGE HERO BANNER */
+  .page-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #0d2238 100%);
+    padding: 80px 5%; text-align: center; position: relative; overflow: hidden;
+  }
+  .page-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(232,93,38,0.15) 0%, transparent 60%);
+  }
+  .page-banner h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--white); font-weight: 800; position: relative; z-index: 1; }
+  .breadcrumb { display: flex; justify-content: center; gap: 8px; margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.6); position: relative; z-index: 1; }
+  .breadcrumb a { color: var(--orange); text-decoration: none; }
+
+  /* SECTION HELPERS */
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--dark); font-weight: 800; margin-bottom: 14px; }
+  .section-sub { color: var(--gray); font-size: 0.95rem; line-height: 1.7; margin-bottom: 40px; }
+  .orange-line { width: 56px; height: 4px; background: var(--orange); border-radius: 2px; margin: 14px 0 20px; }
+
+  /* WHO WE ARE */
+  .who-section { padding: 90px 5%; display: flex; gap: 70px; align-items: center; flex-wrap: wrap; }
+  .who-text { flex: 1; min-width: 280px; }
+  .who-text p { color: var(--gray); line-height: 1.8; font-size: 0.97rem; margin-bottom: 16px; }
+  .who-visual { flex: 1; min-width: 280px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .who-card { background: var(--light); border-radius: 12px; padding: 28px 22px; border-left: 4px solid var(--orange); }
+  .who-card .icon { font-size: 2rem; margin-bottom: 10px; }
+  .who-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--dark); margin-bottom: 6px; }
+  .who-card p { font-size: 0.83rem; color: var(--gray); line-height: 1.6; }
+
+  /* MISSION VISION */
+  .mv-section { background: var(--light); padding: 80px 5%; }
+  .mv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 10px; }
+  .mv-card { background: var(--white); border-radius: 12px; padding: 40px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .mv-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(232,93,38,0.12); }
+  .mv-card .big-icon { font-size: 3rem; margin-bottom: 18px; }
+  .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 14px; }
+  .mv-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+  /* STATS STRIP */
+  .stats-strip { background: var(--primary); display: flex; flex-wrap: wrap; }
+  .strip-item { flex: 1; min-width: 150px; text-align: center; padding: 36px 20px; border-right: 1px solid rgba(255,255,255,0.1); }
+  .strip-item:last-child { border-right: none; }
+  .strip-item .num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 800; color: var(--orange); }
+  .strip-item .lbl { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin-top: 6px; }
+
+  /* TEAM */
+  .team-section { padding: 90px 5%; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-top: 40px; }
+  .team-card { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.2s; text-align: center; }
+  .team-card:hover { transform: translateY(-6px); }
+  .team-avatar { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .av1 { background: linear-gradient(135deg, #1a3c5e, #2d6a9f); }
+  .av2 { background: linear-gradient(135deg, #e85d26, #c94a18); }
+  .av3 { background: linear-gradient(135deg, #2d6a4f, #1a3c2e); }
+  .av4 { background: linear-gradient(135deg, #5e1a3c, #9f2d6a); }
+  .team-info { padding: 20px; background: var(--white); }
+  .team-info h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--dark); margin-bottom: 4px; }
+  .team-info .role { font-size: 0.8rem; color: var(--orange); font-weight: 600; margin-bottom: 10px; }
+  .team-info p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+  /* VALUES */
+  .values-section { background: var(--dark); padding: 90px 5%; }
+  .values-section .section-title { color: var(--white); }
+  .values-section .section-sub { color: rgba(255,255,255,0.6); }
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 10px; }
+  .value-item { border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 32px 24px; transition: border-color 0.2s, background 0.2s; }
+  .value-item:hover { border-color: var(--orange); background: rgba(232,93,38,0.05); }
+  .value-item .icon { font-size: 2rem; margin-bottom: 14px; }
+  .value-item h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); margin-bottom: 10px; }
+  .value-item p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  /* CTA BANNER */
+  .cta-banner { background: linear-gradient(135deg, var(--orange) 0%, #c94a18 100%); padding: 70px 5%; text-align: center; }
+  .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--white); margin-bottom: 14px; font-weight: 800; }
+  .cta-banner p { color: rgba(255,255,255,0.85); font-size: 1rem; margin-bottom: 32px; }
+  .btn-white { background: var(--white); color: var(--orange); font-weight: 700; padding: 14px 36px; border-radius: 6px; font-size: 1rem; }
+  .btn-white:hover { background: var(--light); }
+
+  /* FOOTER */
+  footer { background: #0d0d0d; color: rgba(255,255,255,0.7); padding: 60px 5% 28px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-top: 14px; }
+  .footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--orange); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; font-size: 0.82rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 10px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo-icon { width: 32px; height: 32px; background: var(--orange); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .footer-logo-text { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1rem; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .who-section { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .strip-item { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text">ZENITH MAX<span>Investments</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="register.html" class="btn btn-outline">Register</a>
+    <a href="login.html" class="btn btn-fill">Login</a>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <h1>About Us</h1>
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>About Us</span></div>
+</div>
+
+<!-- WHO WE ARE -->
+<section class="who-section">
+  <div class="who-text">
+    <div class="section-title">Who We Are</div>
+    <div class="orange-line"></div>
+    <p>Zenith Max Investments is a global conglomerate comprising subsidiaries dedicated to making a meaningful impact through the services we provide. Our commitment lies in delivering excellence, quality, and prompt services to ensure customer satisfaction.</p>
+    <p>We prioritize transparency, continuous expansion, and building an enduring international legacy. As a leading investment manager, Zenith Max specializes in Cryptocurrency, Trading and Portfolio Management.</p>
+    <p>Every decision we make is guided by a single question: "Does this contribute to making us the most trusted brand in the industry?" Trust is built through every interaction our clients have with us.</p>
+    <a href="register.html" class="btn btn-fill" style="margin-top: 10px;">Get Started Today</a>
+  </div>
+  <div class="who-visual">
+    <div class="who-card">
+      <div class="icon">🔒</div>
+      <h4>Secure Platform</h4>
+      <p>Bank-grade encryption protecting every transaction and account.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">🌍</div>
+      <h4>Global Reach</h4>
+      <p>Serving investors across 50+ countries worldwide.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">📊</div>
+      <h4>Expert Analysis</h4>
+      <p>Data-driven strategies backed by 8+ years of market experience.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">⚡</div>
+      <h4>Fast Payouts</h4>
+      <p>Withdrawals processed promptly with zero hidden fees.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="strip-item"><div class="num">520M+</div><div class="lbl">Assets Under Management</div></div>
+  <div class="strip-item"><div class="num">4,707+</div><div class="lbl">Active Investors</div></div>
+  <div class="strip-item"><div class="num">197K+</div><div class="lbl">Successful Payouts</div></div>
+  <div class="strip-item"><div class="num">50+</div><div class="lbl">Countries Served</div></div>
+  <div class="strip-item"><div class="num">8+</div><div class="lbl">Years Experience</div></div>
+</div>
+
+<!-- MISSION & VISION -->
+<section class="mv-section">
+  <div style="text-align:center;">
+    <div class="section-title">Our Mission & Vision</div>
+    <div class="orange-line" style="margin: 14px auto 0;"></div>
+  </div>
+  <div class="mv-grid" style="margin-top:40px;">
+    <div class="mv-card">
+      <div class="big-icon">🎯</div>
+      <h3>Our Mission</h3>
+      <p>To provide every client with secure, transparent, and high-performing investment solutions that help them achieve their financial goals with confidence and ease.</p>
+    </div>
+    <div class="mv-card">
+      <div class="big-icon">🔭</div>
+      <h3>Our Vision</h3>
+      <p>To become the world's most trusted crypto investment platform by setting the highest standards of integrity, innovation, and client-first service delivery.</p>
+    </div>
+    <div class="mv-card">
+      <div class="big-icon">🤝</div>
+      <h3>Our Promise</h3>
+      <p>Every client relationship is built on honesty. We promise clear communication, fair terms, and unwavering commitment to your financial growth and security.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div style="text-align:center;">
+    <div class="section-title">Meet Our Team</div>
+    <div class="orange-line" style="margin: 14px auto 20px;"></div>
+    <p class="section-sub" style="max-width:500px; margin: 0 auto 40px;">Our experienced professionals bring decades of combined expertise in finance, trading, and technology.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar av1">👨‍💼</div>
+      <div class="team-info">
+        <h4>Robert Sterling</h4>
+        <div class="role">Chief Executive Officer</div>
+        <p>20+ years in global investment banking and crypto asset management.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av2">👩‍💼</div>
+      <div class="team-info">
+        <h4>Sarah Mitchell</h4>
+        <div class="role">Chief Investment Officer</div>
+        <p>Former hedge fund manager with expertise in digital asset portfolios.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av3">👨‍💻</div>
+      <div class="team-info">
+        <h4>James Okafor</h4>
+        <div class="role">Head of Technology</div>
+        <p>Blockchain architect with 12 years building secure fintech platforms.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av4">👩‍💻</div>
+      <div class="team-info">
+        <h4>Elena Voss</h4>
+        <div class="role">Client Relations Director</div>
+        <p>Dedicated to ensuring every investor has a seamless experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div style="text-align:center;">
+    <div class="section-title">Our Core Values</div>
+    <div class="orange-line" style="margin: 14px auto 16px;"></div>
+    <p class="section-sub" style="max-width:500px; margin: 0 auto 40px;">The principles that guide everything we do.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-item"><div class="icon">🛡️</div><h4>Integrity</h4><p>We operate with complete transparency. No hidden fees, no misleading promises — just honest, straightforward service.</p></div>
+    <div class="value-item"><div class="icon">💡</div><h4>Innovation</h4><p>We continuously evolve our platforms and strategies to stay ahead of the ever-changing crypto landscape.</p></div>
+    <div class="value-item"><div class="icon">👥</div><h4>Client First</h4><p>Every product and policy is designed with the client's best interest at the center of our decision making.</p></div>
+    <div class="value-item"><div class="icon">⚖️</div><h4>Compliance</h4><p>We adhere strictly to international financial regulations to ensure your investments are always protected.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Ready To Start Investing?</h2>
+  <p>Join over 4,700 active investors and start building your financial future today.</p>
+  <a href="register.html" class="btn btn-white">Create Free Account</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon"></div>
+        <div class="footer-logo-text">ZENITH MAX INVESTMENTS</div>
+      </div>
+      <p>A global conglomerate comprising subsidiaries dedicated to making a meaningful impact through the services we provide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Our Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Other Links</h4>
+      <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:support@zenithmax-az.com">support@zenithmax-az.com</a></li>
+        <li><a href="#">Edificio Ricardo, 9 Puerta 961</a></li>
+        <li><a href="#">El Puerto de Santa Maria</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Copyright © 2025 Zenith Max Investments. All rights reserved.</span>
+    <span style="color:var(--orange);">ZENITH MAX INVESTMENTS</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ - Zenith Max Investments</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --orange:#e85d26;
+  --orange-light:#ff7940;
+  --dark:#111111;
+  --gray:#666;
+  --light:#f9f6f1;
+  --white:#ffffff;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--white);
+  color:#333;
+}
+
+/* NAV */
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 5%;
+  background:#fff;
+  box-shadow:0 2px 20px rgba(0,0,0,.07);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+
+.logo-icon{
+  width:42px;
+  height:42px;
+  background:var(--orange);
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+
+.logo-text{
+  font-family:'Playfair Display',serif;
+  color:#111;
+}
+
+.logo-text span{
+  display:block;
+  font-size:.7rem;
+  color:#666;
+}
+
+.nav-links{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#333;
+  font-weight:600;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+  color:var(--orange);
+}
+
+/* HERO */
+
+.page-hero{
+  background:linear-gradient(135deg,#fff8f5,#fde8d8);
+  text-align:center;
+  padding:90px 20px;
+}
+
+.page-hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  color:#111;
+  margin-bottom:15px;
+}
+
+.page-hero p{
+  max-width:700px;
+  margin:auto;
+  color:#666;
+  line-height:1.8;
+}
+
+/* FAQ */
+
+.faq-section{
+  max-width:900px;
+  margin:80px auto;
+  padding:0 20px;
+}
+
+.faq-item{
+  border:1px solid #eee;
+  border-radius:10px;
+  margin-bottom:18px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.04);
+}
+
+.faq-question{
+  width:100%;
+  border:none;
+  background:#fff;
+  padding:22px;
+  text-align:left;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.faq-question:hover{
+  background:#fff8f5;
+}
+
+.faq-answer{
+  display:none;
+  padding:20px;
+  background:#fafafa;
+  color:#666;
+  line-height:1.8;
+}
+
+.faq-item.active .faq-answer{
+  display:block;
+}
+
+/* CTA */
+
+.cta{
+  text-align:center;
+  padding:70px 20px;
+  background:var(--light);
+}
+
+.cta h2{
+  font-family:'Playfair Display',serif;
+  margin-bottom:15px;
+}
+
+.cta p{
+  color:#666;
+  margin-bottom:25px;
+}
+
+.btn{
+  background:var(--orange);
+  color:white;
+  text-decoration:none;
+  padding:14px 30px;
+  border-radius:6px;
+  display:inline-block;
+  font-weight:600;
+}
+
+.btn:hover{
+  background:var(--orange-light);
+}
+
+/* FOOTER */
+
+footer{
+  background:#111;
+  color:rgba(255,255,255,.7);
+  text-align:center;
+  padding:40px 20px;
+}
+
+footer h3{
+  color:white;
+  margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+.nav-links{
+  gap:15px;
+}
+
+.page-hero h1{
+  font-size:2.2rem;
+}
+
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text">
+      ZENITH MAX
+      <span>Investments</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="faq.html" class="active">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <h1>Frequently Asked Questions</h1>
+  <p>
+    Find answers to common questions about our platform,
+    account creation, deposits, withdrawals and support.
+  </p>
+</section>
+
+<section class="faq-section">
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How do I create an account?
+    </button>
+    <div class="faq-answer">
+      Create an account by clicking the Register button and completing the signup form.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How do I make a deposit?
+    </button>
+    <div class="faq-answer">
+      Log in to your dashboard and select the deposit option to fund your account.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How do withdrawals work?
+    </button>
+    <div class="faq-answer">
+      Submit a withdrawal request from your account dashboard. Processing times may vary.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Is my personal information secure?
+    </button>
+    <div class="faq-answer">
+      We use industry-standard security practices to help protect user accounts and information.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Can I contact support anytime?
+    </button>
+    <div class="faq-answer">
+      Yes. Our support team is available to assist you with account-related questions and technical issues.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How can I contact customer service?
+    </button>
+    <div class="faq-answer">
+      Visit the Contact page and send us a message through the contact form.
+    </div>
+  </div>
+
+</section>
+
+<section class="cta">
+  <h2>Still Have Questions?</h2>
+  <p>Our support team is always ready to assist you.</p>
+  <a href="contact.html" class="btn">Contact Support</a>
+</section>
+
+<footer>
+  <h3>ZENITH MAX INVESTMENTS</h3>
+  <p>Copyright © 2025 Zenith Max Investments. All Rights Reserved.</p>
+</footer>
+
+<script>
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+  const btn = item.querySelector('.faq-question');
+
+  btn.addEventListener('click', () => {
+    item.classList.toggle('active');
+  });
+});
+</script>
+
+</body>
+</html>

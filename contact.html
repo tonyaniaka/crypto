@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Zenith Max Investments</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --orange:#e85d26;
+  --orange-light:#ff7940;
+  --dark:#111;
+  --gray:#666;
+  --light:#f9f6f1;
+  --white:#fff;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#fff;
+  color:#333;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 5%;
+  box-shadow:0 2px 20px rgba(0,0,0,.07);
+  background:#fff;
+}
+
+.logo{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  text-decoration:none;
+}
+
+.logo-icon{
+  width:42px;
+  height:42px;
+  background:var(--orange);
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+
+.logo-text{
+  font-family:'Playfair Display',serif;
+  color:#111;
+}
+
+.logo-text span{
+  display:block;
+  font-size:.7rem;
+  color:#666;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#333;
+  font-weight:600;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+  color:var(--orange);
+}
+
+/* HERO */
+.page-hero{
+  text-align:center;
+  padding:90px 20px;
+  background:linear-gradient(135deg,#fff8f5,#fde8d8);
+}
+
+.page-hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.page-hero p{
+  color:#666;
+  max-width:650px;
+  margin:auto;
+  line-height:1.7;
+}
+
+/* CONTACT */
+.contact-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  padding:80px 5%;
+  max-width:1100px;
+  margin:auto;
+}
+
+.info-card{
+  background:#fff;
+  padding:22px;
+  border-radius:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+  margin-bottom:20px;
+}
+
+.info-card h3{
+  color:var(--orange);
+  margin-bottom:6px;
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  outline:none;
+}
+
+.contact-form textarea{
+  resize:none;
+}
+
+.contact-form button{
+  background:var(--orange);
+  color:#fff;
+  padding:14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.contact-form button:hover{
+  background:var(--orange-light);
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+  padding:70px 20px;
+  background:var(--light);
+}
+
+.cta h2{
+  font-family:'Playfair Display',serif;
+  margin-bottom:10px;
+}
+
+.cta p{
+  color:#666;
+  margin-bottom:20px;
+}
+
+.btn{
+  background:var(--orange);
+  color:#fff;
+  padding:14px 30px;
+  text-decoration:none;
+  border-radius:6px;
+  display:inline-block;
+}
+
+.btn:hover{
+  background:var(--orange-light);
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:rgba(255,255,255,.7);
+  text-align:center;
+  padding:40px 20px;
+}
+
+footer h3{
+  color:#fff;
+  margin-bottom:10px;
+}
+
+@media(max-width:768px){
+  .contact-section{
+    grid-template-columns:1fr;
+  }
+
+  .page-hero h1{
+    font-size:2.2rem;
+  }
+
+  .nav-links{
+    gap:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text">
+      ZENITH MAX
+      <span>Investments</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <h1>Contact Us</h1>
+  <p>We’re here to help. Send us a message and our support team will respond as soon as possible.</p>
+</section>
+
+<section class="contact-section">
+
+  <div>
+
+    <div class="info-card">
+      <h3>Email Support</h3>
+      <p>support@zenithmax-az.com</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Office Address</h3>
+      <p>Edificio Ricardo, 9 Puerta 961, El Puerto de Santa Maria.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Response Time</h3>
+      <p>Usually within 24 hours</p>
+    </div>
+
+  </div>
+
+  <form class="contact-form">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="text" placeholder="Subject">
+    <textarea rows="6" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+</section>
+
+<section class="cta">
+  <h2>Need Fast Help?</h2>
+  <p>Contact us anytime and we’ll assist you.</p>
+  <a href="mailto:support@zenithmax-az.com" class="btn">Email Support</a>
+</section>
+
+<footer>
+  <h3>ZENITH MAX INVESTMENTS</h3>
+  <p>Copyright © 2025 Zenith Max Investments</p>
+</footer>
+
+</body>
+</html>
